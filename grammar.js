@@ -7,6 +7,36 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
+const integerTypes = [
+  "u8",
+  "i8",
+  "u16",
+  "i16",
+  "u32",
+  "i32",
+  "u64",
+  "i64",
+  "usize",
+  "isize",
+];
+
+const floatingPointTypes = [
+  "f32",
+  "f64",
+];
+
+const characterTypes = [
+  "u8",
+  "u16",
+  "u32",
+];
+
+const escapeSequences = [
+  /\\[^ux]/,
+  /\\u\{[0-9a-fA-F]+\}/,
+  /\\x[0-9a-fA-F]{2}/,
+];
+
 export default grammar({
   name: "crux",
 
@@ -17,6 +47,7 @@ export default grammar({
   supertypes: $ => [
     $.declaration,
     $.expression,
+    $.literal,
     $.pattern,
   ],
 
@@ -71,6 +102,7 @@ export default grammar({
     expression: $ => choice(
       $.block_expression,
       $.lambda_expression,
+      $.literal
     ),
 
     block_expression: $ => seq(
@@ -93,7 +125,59 @@ export default grammar({
       field("body", $.expression)
     ),
 
+    literal: $ => choice(
+      $.boolean_literal,
+      $.integer_literal,
+      $.floating_point_literal,
+      $.character_literal,
+      $.string_literal,
+    ),
+
+    boolean_literal: $ => token(choice(
+      "true",
+      "false"
+    )),
+
+    integer_literal: $ => token(seq(
+      choice(
+        /[0-9][0-9_]*/,
+        /0x[0-9a-fA-F_]+/,
+        /0b[01_]+/,
+        /0o[0-7_]+/,
+      ),
+      optional(choice(...integerTypes))
+    )),
+
+    floating_point_literal: $ => token(seq(
+      optional(/[0-9][0-9_]*/),
+      ".",
+      /[0-9_]+/,
+      optional(/[eE][+-]?[0-9_]+/),
+      optional(choice(...floatingPointTypes))
+    )),
+
+    character_literal: $ => token(seq(
+      "\'",
+      choice(
+        /[^'\\]/,
+        ...escapeSequences
+      ),
+      "\'",
+      optional(choice(...characterTypes))
+    )),
+
+    string_literal: $ => token(seq(
+      "\"",
+      repeat(choice(
+        /[^\n"\\]+/,
+        ...escapeSequences
+      )),
+      "\"",
+      optional(choice(...characterTypes))
+    )),
+
     pattern: $ => choice(
+      $.expression,
       $.tuple_pattern,
     ),
 
