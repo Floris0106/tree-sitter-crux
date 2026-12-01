@@ -32,6 +32,10 @@
       {
         "type": "literal",
         "named": true
+      },
+      {
+        "type": "type",
+        "named": true
       }
     ]
   },
@@ -71,6 +75,24 @@
       },
       {
         "type": "tuple_pattern",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "type",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "identifier",
+        "named": true
+      },
+      {
+        "type": "primitive_type",
+        "named": true
+      },
+      {
+        "type": "qualified_name",
         "named": true
       }
     ]
@@ -213,6 +235,11 @@
     }
   },
   {
+    "type": "primitive_type",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "qualified_name",
     "named": true,
     "fields": {
@@ -349,6 +376,10 @@
     "named": false
   },
   {
+    "type": "bool",
+    "named": false
+  },
+  {
     "type": "boolean_literal",
     "named": true
   },
@@ -357,11 +388,35 @@
     "named": true
   },
   {
+    "type": "f32",
+    "named": false
+  },
+  {
+    "type": "f64",
+    "named": false
+  },
+  {
     "type": "floating_point_literal",
     "named": true
   },
   {
     "type": "func",
+    "named": false
+  },
+  {
+    "type": "i16",
+    "named": false
+  },
+  {
+    "type": "i32",
+    "named": false
+  },
+  {
+    "type": "i64",
+    "named": false
+  },
+  {
+    "type": "i8",
     "named": false
   },
   {
@@ -373,6 +428,10 @@
     "named": true
   },
   {
+    "type": "isize",
+    "named": false
+  },
+  {
     "type": "namespace",
     "named": false
   },
@@ -381,7 +440,31 @@
     "named": true
   },
   {
+    "type": "type",
+    "named": false
+  },
+  {
+    "type": "u16",
+    "named": false
+  },
+  {
+    "type": "u32",
+    "named": false
+  },
+  {
+    "type": "u64",
+    "named": false
+  },
+  {
+    "type": "u8",
+    "named": false
+  },
+  {
     "type": "using",
+    "named": false
+  },
+  {
+    "type": "usize",
     "named": false
   },
   {

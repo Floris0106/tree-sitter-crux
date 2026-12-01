@@ -48,6 +48,7 @@ export default grammar({
     $.declaration,
     $.expression,
     $.literal,
+    $.type,
     $.pattern,
   ],
 
@@ -102,7 +103,8 @@ export default grammar({
     expression: $ => choice(
       $.block_expression,
       $.lambda_expression,
-      $.literal
+      $.literal,
+      $.type,
     ),
 
     block_expression: $ => seq(
@@ -175,6 +177,18 @@ export default grammar({
       "\"",
       optional(choice(...characterTypes))
     )),
+
+    type: $ => choice(
+      $.primitive_type,
+      $._name
+    ),
+
+    primitive_type: $ => choice(
+      "type",
+      "bool",
+      ...integerTypes,
+      ...floatingPointTypes
+    ),
 
     pattern: $ => choice(
       $.expression,
