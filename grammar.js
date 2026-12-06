@@ -40,6 +40,13 @@ const escapeSequences = [
 export default grammar({
   name: "crux",
 
+  conflicts: $ => [
+    [$.tuple_expression, $.tuple_pattern],
+    [$.tuple_expression, $.pattern],
+    
+    [$.binding_pattern, $._simple_name],
+  ],
+
   extras: $ => [
     /\s+/u,
   ],
@@ -47,8 +54,6 @@ export default grammar({
   supertypes: $ => [
     $.declaration,
     $.expression,
-    $.literal,
-    $.type_expression,
     $.pattern,
   ],
 
@@ -105,8 +110,9 @@ export default grammar({
       $.tuple_expression,
       $.lambda_expression,
       $.let_expression,
-      $.literal,
-      $.type_expression
+      $._literal_expression,
+      $._type_expression,
+      $._name
     ),
 
     block_expression: $ => seq(
@@ -120,11 +126,11 @@ export default grammar({
       $.using_declaration
     ),
 
-    tuple_expression: $ => prec(-1, seq(
+    tuple_expression: $ => seq(
       "(",
       sepBy($.expression, ","),
       ")"
-    )),
+    ),
     
     lambda_expression: $ => seq(
       field("arguments", $.tuple_pattern),
@@ -142,7 +148,7 @@ export default grammar({
       $.expression
     ),
 
-    literal: $ => choice(
+    _literal_expression: $ => choice(
       $.boolean_literal,
       $.integer_literal,
       $.floating_point_literal,
@@ -193,7 +199,7 @@ export default grammar({
       optional(choice(...characterTypes))
     )),
 
-    type_expression: $ => choice(
+    _type_expression: $ => choice(
       $.primitive_type,
     ),
 
@@ -205,7 +211,7 @@ export default grammar({
     ),
 
     pattern: $ => choice(
-      $.expression,
+      prec.dynamic(-1, $.expression),
       $.tuple_pattern,
       $.binding_pattern,
     ),
@@ -217,9 +223,9 @@ export default grammar({
     ),
 
     binding_pattern: $ => seq(
-      optional($.mutability_specifier),
-      optional($.binding_specifier),
-      optional($.expression),
+      field("mutability", optional($.mutability_specifier)),
+      field("bind_as", optional($.binding_specifier)),
+      field("type", optional($.expression)),
       $.identifier
     ),
     mutability_specifier: $ => token("mut"),
