@@ -104,6 +104,7 @@ export default grammar({
       $.block_expression,
       $.tuple_expression,
       $.lambda_expression,
+      $.let_expression,
       $.literal,
       $.type_expression
     ),
@@ -132,6 +133,13 @@ export default grammar({
     _lambda_body: $ => seq(
       "->",
       field("body", $.expression)
+    ),
+
+    let_expression: $ => seq(
+      "let",
+      $.pattern,
+      "=",
+      $.expression
     ),
 
     literal: $ => choice(
@@ -199,6 +207,7 @@ export default grammar({
     pattern: $ => choice(
       $.expression,
       $.tuple_pattern,
+      $.binding_pattern,
     ),
 
     tuple_pattern: $ => seq(
@@ -206,6 +215,19 @@ export default grammar({
       sepBy($.pattern, ","),
       ")"
     ),
+
+    binding_pattern: $ => seq(
+      optional($.mutability_specifier),
+      optional($.binding_specifier),
+      optional($.expression),
+      $.identifier
+    ),
+    mutability_specifier: $ => token("mut"),
+    binding_specifier: $ => token(choice(
+      "in",
+      "out",
+      "ref"
+    )),
 
     _name: $ => choice(
       $.qualified_name,

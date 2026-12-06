@@ -30,6 +30,10 @@
         "named": true
       },
       {
+        "type": "let_expression",
+        "named": true
+      },
+      {
         "type": "literal",
         "named": true
       },
@@ -74,6 +78,10 @@
     "named": true,
     "subtypes": [
       {
+        "type": "binding_pattern",
+        "named": true
+      },
+      {
         "type": "expression",
         "named": true
       },
@@ -92,6 +100,33 @@
         "named": true
       }
     ]
+  },
+  {
+    "type": "binding_pattern",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "binding_specifier",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "mutability_specifier",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "block_expression",
@@ -198,6 +233,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "let_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "pattern",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -387,6 +437,14 @@
     "named": false
   },
   {
+    "type": "=",
+    "named": false
+  },
+  {
+    "type": "binding_specifier",
+    "named": true
+  },
+  {
     "type": "bool",
     "named": false
   },
@@ -441,6 +499,14 @@
   {
     "type": "isize",
     "named": false
+  },
+  {
+    "type": "let",
+    "named": false
+  },
+  {
+    "type": "mutability_specifier",
+    "named": true
   },
   {
     "type": "namespace",
