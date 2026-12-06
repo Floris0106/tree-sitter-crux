@@ -199,6 +199,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "tuple_expression"
+        },
+        {
+          "type": "SYMBOL",
           "name": "lambda_expression"
         },
         {
@@ -207,7 +211,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "type"
+          "name": "type_expression"
         }
       ]
     },
@@ -268,6 +272,56 @@
           "name": "using_declaration"
         }
       ]
+    },
+    "tuple_expression": {
+      "type": "PREC",
+      "value": -1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  },
+                  {
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": ","
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "expression"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "STRING",
+            "value": ")"
+          }
+        ]
+      }
     },
     "lambda_expression": {
       "type": "SEQ",
@@ -614,16 +668,12 @@
         ]
       }
     },
-    "type": {
+    "type_expression": {
       "type": "CHOICE",
       "members": [
         {
           "type": "SYMBOL",
           "name": "primitive_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_name"
         }
       ]
     },
@@ -815,7 +865,7 @@
     "declaration",
     "expression",
     "literal",
-    "type",
+    "type_expression",
     "pattern"
   ],
   "reserved": {}

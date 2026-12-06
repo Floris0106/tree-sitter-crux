@@ -48,7 +48,7 @@ export default grammar({
     $.declaration,
     $.expression,
     $.literal,
-    $.type,
+    $.type_expression,
     $.pattern,
   ],
 
@@ -102,9 +102,10 @@ export default grammar({
 
     expression: $ => choice(
       $.block_expression,
+      $.tuple_expression,
       $.lambda_expression,
       $.literal,
-      $.type,
+      $.type_expression
     ),
 
     block_expression: $ => seq(
@@ -117,6 +118,12 @@ export default grammar({
       seq($.expression, ";"),
       $.using_declaration
     ),
+
+    tuple_expression: $ => prec(-1, seq(
+      "(",
+      sepBy($.expression, ","),
+      ")"
+    )),
     
     lambda_expression: $ => seq(
       field("arguments", $.tuple_pattern),
@@ -178,9 +185,8 @@ export default grammar({
       optional(choice(...characterTypes))
     )),
 
-    type: $ => choice(
+    type_expression: $ => choice(
       $.primitive_type,
-      $._name
     ),
 
     primitive_type: $ => choice(

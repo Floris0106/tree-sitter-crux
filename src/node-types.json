@@ -34,7 +34,11 @@
         "named": true
       },
       {
-        "type": "type",
+        "type": "tuple_expression",
+        "named": true
+      },
+      {
+        "type": "type_expression",
         "named": true
       }
     ]
@@ -80,19 +84,11 @@
     ]
   },
   {
-    "type": "type",
+    "type": "type_expression",
     "named": true,
     "subtypes": [
       {
-        "type": "identifier",
-        "named": true
-      },
-      {
         "type": "primitive_type",
-        "named": true
-      },
-      {
-        "type": "qualified_name",
         "named": true
       }
     ]
@@ -314,6 +310,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "tuple_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
     }
   },
   {
