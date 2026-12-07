@@ -51,6 +51,15 @@ export default grammar({
     /\s+/u,
   ],
 
+  precedences: $ => [
+    [
+      "let",
+      "if",
+      "else",
+      "lambda",
+    ]
+  ],
+
   supertypes: $ => [
     $.declaration,
     $.expression,
@@ -110,6 +119,8 @@ export default grammar({
       $.tuple_expression,
       $.lambda_expression,
       $.let_expression,
+      $.if_expression,
+      $.else_expression,
       $._literal_expression,
       $._type_expression,
       $._name
@@ -136,17 +147,30 @@ export default grammar({
       field("arguments", $.tuple_pattern),
       $._lambda_body
     ),
-    _lambda_body: $ => seq(
+    _lambda_body: $ => prec("lambda", seq(
       "->",
       field("body", $.expression)
-    ),
+    )),
 
-    let_expression: $ => seq(
+    let_expression: $ => prec("let", seq(
       "let",
-      $.pattern,
+      field("pattern", $.pattern),
       "=",
-      $.expression
-    ),
+      field("value", $.expression)
+    )),
+
+    if_expression: $ => prec("if", seq(
+      "if",
+      field("condition", $.expression),
+      "then",
+      field("value", $.expression)
+    )),
+
+    else_expression: $ => prec.left("else", seq(
+      field("optional", $.expression),
+      "else",
+      field("value", $.expression)
+    )),
 
     _literal_expression: $ => choice(
       $.boolean_literal,
@@ -226,7 +250,7 @@ export default grammar({
       field("mutability", optional($.mutability_specifier)),
       field("bind_as", optional($.binding_specifier)),
       field("type", optional($.expression)),
-      $.identifier
+      field("name", $.identifier)
     ),
     mutability_specifier: $ => token("mut"),
     binding_specifier: $ => token(choice(
